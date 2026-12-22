@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API Monitoring Dashboard Demo — Suraj Mate</title><meta name="description" content="API Monitoring Dashboard Demo demo by Suraj Mate, Senior Software Engineer and MuleSoft Certified Developer.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#060b16;color:#eef2f8;line-height:1.6}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(800px 420px at 85% -5%,rgba(45,212,191,.22),transparent 60%),radial-gradient(650px 420px at 0% 25%,rgba(56,189,248,.16),transparent 60%),radial-gradient(520px 320px at 50% 115%,rgba(167,139,250,.14),transparent 60%)}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(6,11,22,.78);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .in{max-width:1120px;margin:auto;padding:15px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-weight:800;letter-spacing:.02em}.logo span{color:#2dd4bf}nav a{color:#a9b6c9;text-decoration:none;font-size:14px}nav a:hover{color:#2dd4bf}
+.wrap{max-width:1120px;margin:auto;padding:0 22px 72px;position:relative}
+.hero{padding:72px 0 36px}.badge{display:inline-block;padding:7px 15px;border:1px solid rgba(45,212,191,.5);border-radius:999px;color:#2dd4bf;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;background:rgba(45,212,191,.08)}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.05;margin:20px 0 14px;letter-spacing:-.02em}
+.grad{background:linear-gradient(90deg,#2dd4bf,#38bdf8,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:#a9b6c9;max-width:800px}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;background:linear-gradient(90deg,#2dd4bf,#38bdf8);color:#04201b;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:15px;margin:24px 10px 0 0;transition:.25s;box-shadow:0 8px 30px rgba(45,212,191,.3)}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:#eef2f8;border:1px solid #35507a;box-shadow:none}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:22px}
+h2{font-size:30px;margin:52px 0 8px;letter-spacing:-.01em}h3{font-size:18px;margin-bottom:8px}p,li{color:#a9b6c9}
+pre{background:#0a1222;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px;overflow:auto;font-size:13.5px;line-height:1.55;color:#bae6fd}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+textarea{width:100%;min-height:210px;background:#0a1222;color:#eef2f8;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px}
+.tag{display:inline-block;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.35);color:#bae6fd;padding:7px 14px;border-radius:999px;margin:5px 5px 0 0;font-size:13px}
+footer{color:#7c8aa0;border-top:1px solid rgba(255,255,255,.08);margin-top:60px;padding-top:24px;text-align:center;font-size:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}@media(max-width:820px){.split{grid-template-columns:1fr}.hero{padding-top:48px}nav .links{display:none}}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2dd4bf,#38bdf8)}
+.num{font-size:38px;font-weight:800;background:linear-gradient(90deg,#2dd4bf,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.pill{font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px}.ok{background:rgba(45,212,191,.15);color:#5eead4}.warn{background:rgba(251,191,36,.15);color:#fcd34d}
+</style></head>
+<body><div class="glow"></div><nav><div class="in"><div class="logo">Suraj<span>.</span>Mate</div><div class="links"><a href="https://portfolio-surajmates-projects.vercel.app">← Portfolio</a></div></div></nav>
+<main class="wrap"><div class="hero"><span class="badge">Observability · Dashboards</span><h1>Integration monitoring, <span class="grad">at a glance.</span></h1><p class="lead">The kind of operations dashboard I build for production gateways — health per flow, throughput, error rate and alerting, so 150+ integrations stay observable.</p></div>
+
+<div class="grid">
+<div class="card"><div class="num" id="tx">5,00,000+</div><p>Transactions processed daily (production gateway scale)</p></div>
+<div class="card"><div class="num">150+</div><p>Integrations under monitoring</p></div>
+<div class="card"><div class="num">99.9%</div><p>Production gateway uptime</p></div>
+<div class="card"><div class="num" id="err">0.08%</div><p>Error rate (demo feed)</p></div></div>
+<h2>Integration health</h2><div class="card" id="rows"></div>
+<h2>Throughput — last 12 hours (demo)</h2><div class="card"><div id="chart" style="display:flex;align-items:flex-end;gap:8px;height:170px"></div></div>
+<div class="grid">
+<div class="card"><h3>Alerting</h3><p>Threshold alerts on error rate and latency so issues surface before business teams notice.</p></div>
+<div class="card"><h3>Retry &amp; dead-letter</h3><p>Transient failures retry with backoff; poison messages land in a dead-letter queue for replay.</p></div>
+<div class="card"><h3>Correlation IDs</h3><p>Every transaction carries a correlation ID end-to-end for fast root-cause analysis.</p></div></div>
+<p style="margin-top:20px">Live numbers above are a simulated feed for demonstration; the scale figures reflect my production gateway work.</p>
+
+<footer>Built by Suraj Mate · Senior Software Engineer · MuleSoft Certified Developer – Level 1</footer></main>
+<script>
+const flows=[['Orders API','ok',98],['Vendor Sync','ok',96],['CDP Ingestion','ok',99],['Invoice Flow','warn',87],['Inventory API','ok',97]];
+document.getElementById('rows').innerHTML=flows.map(f=>'<div class="row"><span>'+f[0]+'</span><span style="flex:1;margin:0 18px" class="bar"><i style="width:'+f[2]+'%"></i></span><span class="pill '+(f[1]==='ok'?'ok':'warn')+'">'+(f[1]==='ok'?'Healthy':'Watch')+'</span></div>').join('');
+const vals=[42,55,48,63,71,66,80,74,88,79,92,85];
+document.getElementById('chart').innerHTML=vals.map(v=>'<div style="flex:1;height:'+v+'%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#38bdf8,#2dd4bf)"></div>').join('');
+setInterval(()=>{document.getElementById('err').textContent=(0.05+Math.random()*0.08).toFixed(2)+'%';},2500);
+</script></body></html>
